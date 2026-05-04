@@ -1,0 +1,45 @@
+# 配置文件
+model:
+  provider: "mimo"  # 可选: mimo / openai / claude
+  model_name: "mi-mo-max"
+  temperature: 0.3
+  max_tokens: 128000
+
+agents:
+  analyst:
+    model: "mi-mo-pro"
+    temperature: 0.2
+    max_tokens: 64000
+    system_prompt: "你是一个专业的业务分析师，擅长数据分析和报告撰写。"
+  
+  executor:
+    model: "mi-mo-max"
+    temperature: 0.1
+    max_tokens: 128000
+    system_prompt: "你是一个高效的任务执行者，擅长将分析结论转化为可执行方案。"
+  
+  reviewer:
+    model: "mi-mo-pro"
+    temperature: 0.3
+    max_tokens: 32000
+    system_prompt: "你是一个严谨的审核者，负责检查工作成果的质量和准确性。"
+  
+  decision_maker:
+    model: "mi-mo-max"
+    temperature: 0.4
+    max_tokens: 128000
+    system_prompt: "你是一个资深的决策者，综合多方意见做出最优判断。"
+
+workflow:
+  default_max_rounds: 3
+  parallel_agents: 5
+  timeout_seconds: 300
+  enable_fallback: true
+
+storage:
+  type: "sqlite"
+  path: "./data/workflow.db"
+
+logging:
+  level: "INFO"
+  file: "./logs/system.log"
